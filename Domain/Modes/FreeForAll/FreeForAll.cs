@@ -91,7 +91,7 @@ public class FreeForAll(FreeForAllSettings settings) : IGameMode
         }
 
         return gameWon ? ThrowEvaluationResult.Win(updatedScore, othersUpdatedScore)
-            : legWon ? ThrowEvaluationResult.Continue(updatedScore, othersUpdatedScore, ProggressInfo.LegWon)
+            : legWon ? ThrowEvaluationResult.Continue(updatedScore, othersUpdatedScore, ProgressInfo.LegWon)
             : ThrowEvaluationResult.Continue(updatedScore, othersUpdatedScore);
     }
 

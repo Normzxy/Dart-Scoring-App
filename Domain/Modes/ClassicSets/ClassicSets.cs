@@ -121,8 +121,8 @@ public class ClassicSets(ClassicSetsSettings settings) : IGameMode
         opponentUpdatedScore[opponentId] = updatedOpponent;
 
         return gameWon ? ThrowEvaluationResult.Win(updatedScore, opponentUpdatedScore)
-            : setWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProggressInfo.SetWon)
-            : legWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProggressInfo.LegWon)
+            : setWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProgressInfo.SetWon)
+            : legWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProgressInfo.LegWon)
             : ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore);
     }
 

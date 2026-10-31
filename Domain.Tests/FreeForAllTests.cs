@@ -101,11 +101,11 @@ public class FreeForAllTests
         var result = mode.EvaluateThrow(player.Id, dart, allScores);
 
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
     }
 
     [Fact]
-    public void Bust_when_leaving_one_in_doubleout_mode()
+    public void Bust_when_leaving_one_in_double_out_mode()
     {
         var (_, mode, players, allScores)
             = Setup(doubleOutEnabled: true);
@@ -116,12 +116,12 @@ public class FreeForAllTests
         var dart = new ThrowData(17, 3);
         var result = mode.EvaluateThrow(player.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
     [Fact]
-    public void Bust_when_zero_but_not_double_in_doubleout_mode()
+    public void Bust_when_zero_but_not_double_in_double_out_mode()
     {
         var (_, mode, players, allScores)
             = Setup(doubleOutEnabled: true);
@@ -132,7 +132,7 @@ public class FreeForAllTests
         var dart = new ThrowData(20, 1);
         var result = mode.EvaluateThrow(player.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -150,7 +150,7 @@ public class FreeForAllTests
 
         Assert.Equal(201 - 60, updated.RemainingInLeg);
         Assert.Equal(0, updated.LegsWonInMatch);
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -170,7 +170,7 @@ public class FreeForAllTests
 
         Assert.Equal(201, updated.RemainingInLeg);
         Assert.Equal(1, updated.LegsWonInMatch);
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -190,7 +190,7 @@ public class FreeForAllTests
 
         Assert.Equal(201, updated.RemainingInLeg);
         Assert.Equal(1, updated.LegsWonInMatch);
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -224,7 +224,7 @@ public class FreeForAllTests
         Assert.Equal(201, score3Updated.RemainingInLeg);
         Assert.Equal(0, score3Updated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -261,7 +261,7 @@ public class FreeForAllTests
         Assert.Equal(150, score3Updated.RemainingInLeg);
         Assert.Equal(0, score3Updated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -290,7 +290,7 @@ public class FreeForAllTests
         game.RegisterThrow(player2.Id, new ThrowData(20, 2)); // (P2) 0:30
         // P3 turn (wins leg)
         var r1 = game.RegisterThrow(player3.Id, new ThrowData(20, 1)); // (P1) 1:101
-        Assert.Equal(ProggressInfo.LegWon, r1.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r1.Progress);
         AssertCannotThrow(game, player1.Id);
 
         // P2 turn (starts leg)
@@ -303,7 +303,7 @@ public class FreeForAllTests
 
         // P2 turn (wins leg)
         var r2 = game.RegisterThrow(player2.Id, new ThrowData(20, 1)); // (P2) 1:101
-        Assert.Equal(ProggressInfo.LegWon, r2.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r2.Progress);
         AssertCannotThrow(game, player1.Id);
         AssertCannotThrow(game, player2.Id);
 
@@ -315,13 +315,13 @@ public class FreeForAllTests
 
         // P1 turn (busts)
         var r3 = game.RegisterThrow(player1.Id, new ThrowData(20, 3)); // (P1) 0:41
-        Assert.Equal(ProggressInfo.None, r3.Proggress);
+        Assert.Equal(ProgressInfo.None, r3.Progress);
 
         game.RegisterThrow(player2.Id, new ThrowData(7, 1)); // (P2) 1:34
 
         // P3 turn (wins game)
         var r4 = game.RegisterThrow(player3.Id, new ThrowData(20, 1)); // (P3) 2:101
-        Assert.Equal(ProggressInfo.None, r4.Proggress);
+        Assert.Equal(ProgressInfo.None, r4.Progress);
 
         // Verify final scores
         var p1Score = Assert.IsType<ClassicLegsScore>(game.ScoreStates[player1.Id]);

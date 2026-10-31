@@ -95,7 +95,7 @@ public class ClassicLegs(ClassicLegsSettings settings) : IGameMode
         opponentUpdatedScore[opponentId] = updatedOpponent;
 
         return gameWon ? ThrowEvaluationResult.Win(updatedScore, opponentUpdatedScore)
-            : legWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProggressInfo.LegWon)
+            : legWon ? ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore, ProgressInfo.LegWon)
             : ThrowEvaluationResult.Continue(updatedScore, opponentUpdatedScore);
     }
 

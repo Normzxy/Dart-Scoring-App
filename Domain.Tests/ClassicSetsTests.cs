@@ -82,7 +82,7 @@ public class ClassicSetsTests
         var dart = new ThrowData(17, 3);
         var result = mode.EvaluateThrow(player1.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -96,7 +96,7 @@ public class ClassicSetsTests
         var dart = new ThrowData(20, 1);
         var result = mode.EvaluateThrow(player1.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -113,7 +113,7 @@ public class ClassicSetsTests
 
         Assert.Equal(201 - 60, updated.RemainingInLeg);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -133,7 +133,7 @@ public class ClassicSetsTests
         Assert.Equal(1, updated.LegsWonInSet);
         Assert.Equal(0, updated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -153,7 +153,7 @@ public class ClassicSetsTests
         Assert.Equal(1, updated.LegsWonInSet);
         Assert.Equal(0, updated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -181,7 +181,7 @@ public class ClassicSetsTests
         Assert.Equal(0, otherUpdated.LegsWonInSet);
         Assert.Equal(0, otherUpdated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.SetWon, result.Proggress);
+        Assert.Equal(ProgressInfo.SetWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -209,7 +209,7 @@ public class ClassicSetsTests
         Assert.Equal(1, opponentUpdated.LegsWonInSet);
         Assert.Equal(0, opponentUpdated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
         
@@ -238,7 +238,7 @@ public class ClassicSetsTests
         Assert.Equal(2, otherUpdated.LegsWonInSet);
         Assert.Equal(2, otherUpdated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -266,7 +266,7 @@ public class ClassicSetsTests
         Assert.Equal(2, otherUpdated.LegsWonInSet);
         Assert.Equal(2, otherUpdated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -294,7 +294,7 @@ public class ClassicSetsTests
         Assert.Equal(5, otherUpdated.LegsWonInSet);
         Assert.Equal(2, otherUpdated.SetsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -322,7 +322,7 @@ public class ClassicSetsTests
         AssertCannotThrow(game, player1.Id);
         game.RegisterThrow(player2.Id, new ThrowData(1, 1));
         var r1 = game.RegisterThrow(player2.Id, new ThrowData(10, 2)); // (P2) 0:1:201
-        Assert.Equal(ProggressInfo.LegWon, r1.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r1.Progress);
 
         // P2 turn (starts leg)
         AssertCannotThrow(game, player1.Id);
@@ -338,7 +338,7 @@ public class ClassicSetsTests
         // P2 turn (wins leg)
         game.RegisterThrow(player2.Id, new ThrowData(1, 1));
         var r2 = game.RegisterThrow(player2.Id, new ThrowData(10, 2)); // (P2) 0:2:201
-        Assert.Equal(ProggressInfo.LegWon, r2.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r2.Progress);
 
         // P1 turn (starts leg)
         AssertCannotThrow(game, player2.Id);
@@ -355,7 +355,7 @@ public class ClassicSetsTests
         AssertCannotThrow(game, player2.Id);
         game.RegisterThrow(player1.Id, new ThrowData(7, 1));
         var r3 = game.RegisterThrow(player1.Id, new ThrowData(7, 2)); // (P1) 0:1:201
-        Assert.Equal(ProggressInfo.LegWon, r3.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r3.Progress);
 
         // P2 turn (starts leg)
         AssertCannotThrow(game, player1.Id);
@@ -376,7 +376,7 @@ public class ClassicSetsTests
         AssertCannotThrow(game, player2.Id);
         game.RegisterThrow(player1.Id, new ThrowData(1, 1));
         var r4 = game.RegisterThrow(player1.Id, new ThrowData(10, 2)); // (P1) 0:2:201 -> leg won
-        Assert.Equal(ProggressInfo.LegWon, r4.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r4.Progress);
 
         // Score states check
         var player1Score = Assert.IsType<ClassicSetsScore>(game.ScoreStates[player1.Id]);
@@ -410,7 +410,7 @@ public class ClassicSetsTests
         // P2 turn (wins set)
         game.RegisterThrow(player2.Id, new ThrowData(5, 1));
         var r5 = game.RegisterThrow(player2.Id, new ThrowData(8, 2)); // (P2) 1:0:201 -> set won
-        Assert.Equal(ProggressInfo.SetWon, r5.Proggress);
+        Assert.Equal(ProgressInfo.SetWon, r5.Progress);
 
         // P2 turn (starts set)
         AssertCannotThrow(game, player1.Id);
@@ -431,7 +431,7 @@ public class ClassicSetsTests
         // P1 turn (wins leg)
         game.RegisterThrow(player1.Id, new ThrowData(1, 1));
         var r6 = game.RegisterThrow(player1.Id, new ThrowData(10, 2)); // (P1) 0:1:201 -> leg won
-        Assert.Equal(ProggressInfo.LegWon, r6.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, r6.Progress);
 
         // Verify scores
         player1Score = Assert.IsType<ClassicSetsScore>(game.ScoreStates[player1.Id]);

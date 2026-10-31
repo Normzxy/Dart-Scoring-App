@@ -8,7 +8,7 @@ public enum ThrowOutcome
     Win
 }
 
-public enum ProggressInfo
+public enum ProgressInfo
 {
     None,
     LegWon,
@@ -21,7 +21,7 @@ public enum ProggressInfo
 public sealed record ThrowEvaluationResult
 {
     public ThrowOutcome Outcome { get; private init; }
-    public ProggressInfo Proggress { get; init; } = ProggressInfo.None;
+    public ProgressInfo Progress { get; init; } = ProgressInfo.None;
     public PlayerScore? UpdatedScore { get; private init; }
     // Optional, because those are edited only in specific situations.
     public IReadOnlyDictionary<Guid, PlayerScore>? OtherUpdatedScores { get; private init; }
@@ -37,13 +37,13 @@ public sealed record ThrowEvaluationResult
     public static ThrowEvaluationResult Continue(
         PlayerScore updatedScore,
         IReadOnlyDictionary<Guid, PlayerScore>? othersScore = null,
-        ProggressInfo proggress = default)
+        ProgressInfo progress = default)
         => new()
     {
         Outcome = ThrowOutcome.Continue,
         UpdatedScore = updatedScore,
         OtherUpdatedScores = othersScore,
-        Proggress = proggress
+        Progress = progress
     };
 
     public static ThrowEvaluationResult Win(

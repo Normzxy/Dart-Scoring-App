@@ -69,7 +69,7 @@ public class ClassicLegsTests
         var dart = new ThrowData(17, 3);
         var result = mode.EvaluateThrow(player1.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -83,7 +83,7 @@ public class ClassicLegsTests
         var dart = new ThrowData(17, 3);
         var result = mode.EvaluateThrow(player1.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -97,7 +97,7 @@ public class ClassicLegsTests
         var dart = new ThrowData(20, 1);
         var result = mode.EvaluateThrow(player1.Id, dart, allScores);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Bust, result.Outcome);
     }
 
@@ -114,7 +114,7 @@ public class ClassicLegsTests
 
         Assert.Equal(201 - 60, updated.RemainingInLeg);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -133,7 +133,7 @@ public class ClassicLegsTests
         Assert.Equal(201, updated.RemainingInLeg);
         Assert.Equal(1, updated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -152,7 +152,7 @@ public class ClassicLegsTests
         Assert.Equal(201, updated.RemainingInLeg);
         Assert.Equal(1, updated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -173,7 +173,7 @@ public class ClassicLegsTests
         Assert.Equal(201, opponentUpdated.RemainingInLeg);
         Assert.Equal(0, opponentUpdated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -199,7 +199,7 @@ public class ClassicLegsTests
         Assert.Equal(10, opponentUpdated.RemainingInLeg);
         Assert.Equal(1, opponentUpdated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -225,7 +225,7 @@ public class ClassicLegsTests
         Assert.Equal(201, otherUpdated.RemainingInLeg);
         Assert.Equal(2, otherUpdated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.LegWon, result.Proggress);
+        Assert.Equal(ProgressInfo.LegWon, result.Progress);
         Assert.Equal(ThrowOutcome.Continue, result.Outcome);
     }
 
@@ -251,7 +251,7 @@ public class ClassicLegsTests
         Assert.Equal(30, otherUpdated.RemainingInLeg);
         Assert.Equal(2, otherUpdated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -277,7 +277,7 @@ public class ClassicLegsTests
         Assert.Equal(30, otherUpdated.RemainingInLeg);
         Assert.Equal(5, otherUpdated.LegsWonInMatch);
 
-        Assert.Equal(ProggressInfo.None, result.Proggress);
+        Assert.Equal(ProgressInfo.None, result.Progress);
         Assert.Equal(ThrowOutcome.Win, result.Outcome);
     }
 
@@ -305,7 +305,7 @@ public class ClassicLegsTests
         AssertCannotThrow(game, player1.Id);
         game.RegisterThrow(player2.Id, new ThrowData(1, 1));
         var r2 = game.RegisterThrow(player2.Id, new ThrowData(10, 2));
-        Assert.Equal(ProggressInfo.LegWon, r2.Proggress); // (P2) 1:201
+        Assert.Equal(ProgressInfo.LegWon, r2.Progress); // (P2) 1:201
 
         // P2 starts (starts leg)
         AssertCannotThrow(game, player1.Id);
@@ -321,7 +321,7 @@ public class ClassicLegsTests
         // P2 turn (wins leg)
         game.RegisterThrow(player2.Id, new ThrowData(1, 1));
         var r3 = game.RegisterThrow(player2.Id, new ThrowData(10, 2));
-        Assert.Equal(ProggressInfo.LegWon, r3.Proggress); // (P2) 2:201
+        Assert.Equal(ProgressInfo.LegWon, r3.Progress); // (P2) 2:201
 
         // P1 (starts leg)
         AssertCannotThrow(game, player2.Id);
@@ -337,7 +337,7 @@ public class ClassicLegsTests
         // P1 turn (wins leg)
         game.RegisterThrow(player1.Id, new ThrowData(1, 1));
         var r4 = game.RegisterThrow(player1.Id, new ThrowData(10, 2));
-        Assert.Equal(ProggressInfo.LegWon, r4.Proggress); // (P1) 1:201
+        Assert.Equal(ProgressInfo.LegWon, r4.Progress); // (P1) 1:201
 
         // Verify scores
         var p1Score = Assert.IsType<ClassicLegsScore>(game.ScoreStates[player1.Id]);

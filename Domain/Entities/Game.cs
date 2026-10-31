@@ -10,22 +10,20 @@ namespace Domain.Entities;
 /// </summary>
 public class Game
 {
+    // Doesn't change in case of rollback.
     private readonly IGameMode _gameMode;
-    private readonly List<Player> _players = new();
+    private readonly List<Player> _players = [];
+
+    // May change in case of rollback.
     private readonly Dictionary<Guid, PlayerScore> _scoreStates = new();
-    private readonly List<Throw> _history = new();
-    private PlayerScore? _turnSnapshot;
-    private bool IsGameFinished { get; set; }
-    private int _dartsThrown;
+    private readonly List<Throw> _history = [];
     private int _currentPlayerIdx;
     private int _legStartingPlayerIdx;
     private int _setStartingPlayerIdx;
+    private PlayerScore? _turnSnapshot;
 
-    public Guid Id { get; } = Guid.NewGuid();
-    public IReadOnlyList<Player> Players => _players.AsReadOnly();
-    public IReadOnlyDictionary<Guid, PlayerScore> ScoreStates => _scoreStates;
-    public IReadOnlyList<Throw> History => _history.AsReadOnly();
-    public Guid? WinnerId { get; private set; }
+    // Rollback mechanism
+    private readonly Stack<GameSnapshot> _undoStack = new();
 
     public Game(IGameMode gameMode, List<Player> players)
     {
@@ -36,15 +34,25 @@ public class Game
 
         foreach (var player in _players)
             _scoreStates[player.Id] = _gameMode.CreateInitialScore(player.Id);
-
-        _dartsThrown = 0;
-        _currentPlayerIdx = 0;
-        _legStartingPlayerIdx = 0;
-        _setStartingPlayerIdx = 0;
     }
 
-    private Player CurrentPlayer => _players[_currentPlayerIdx];
+    public Guid Id { get; } = Guid.NewGuid(); // Game ID
+    
+    // Views of collections
+    public IReadOnlyList<Player> Players => _players.AsReadOnly();
+    public IReadOnlyDictionary<Guid, PlayerScore> ScoreStates => _scoreStates;
+    public IReadOnlyList<Throw> History => _history.AsReadOnly();
 
+    // Simple state values
+    public Guid? WinnerId { get; private set; }
+    public bool IsGameFinished { get; private set; }
+    public int DartsThrownInTurn { get; private set; }
+
+    // Derived from private
+    public Guid CurrentPlayerId => _players[_currentPlayerIdx].Id;
+    public bool CanUndo => _undoStack.Count > 0;
+
+    // Public methods
     public PlayerScore GetPlayerState(Guid playerId) =>
         _scoreStates.TryGetValue(playerId, out var state) ? state : throw new KeyNotFoundException();
 
@@ -56,16 +64,18 @@ public class Game
         if (IsGameFinished)
             throw new InvalidOperationException("Game already finished.");
 
-        if (playerId != CurrentPlayer.Id)
+        if (playerId != CurrentPlayerId)
             throw new InvalidOperationException("Not this player's turn.");
 
         ArgumentNullException.ThrowIfNull(throwData);
 
+        _undoStack.Push(CreateSnapshot());
+
         // Scores snapshot before editing.
-        if (_dartsThrown == 0)
+        if (DartsThrownInTurn == 0)
             _turnSnapshot= _scoreStates[playerId];
 
-        // Save throw data with aditional idenitifiers.
+        // Save throw data with additional identifiers.
         var @throw = new Throw(playerId, throwData);
         _history.Add(@throw);
 
@@ -96,26 +106,26 @@ public class Game
 
             case ThrowOutcome.Continue:
                 _scoreStates[playerId] = throwEvaluation.UpdatedScore!;
-                _dartsThrown++;
+                DartsThrownInTurn++;
 
-                switch (throwEvaluation.Proggress)
+                switch (throwEvaluation.Progress)
                 {
-                    case ProggressInfo.LegWon:
+                    case ProgressInfo.LegWon:
                         EndLeg();
                         return throwEvaluation;
 
-                    case ProggressInfo.SetWon:
+                    case ProgressInfo.SetWon:
                         EndSet();
                         return throwEvaluation;
 
-                    case ProggressInfo.None:
+                    case ProgressInfo.None:
                         break;
 
                     default:
                         throw new InvalidOperationException("Unsupported ProgressInfo.");
                 }
 
-                if (_dartsThrown >= _gameMode.DartsPerTurn)
+                if (DartsThrownInTurn >= _gameMode.DartsPerTurn)
                     EndTurn();
 
                 return throwEvaluation;
@@ -125,10 +135,33 @@ public class Game
         }
     }
 
+    public void UndoLastThrow()
+    {
+        if (!CanUndo)
+            throw new InvalidOperationException("Nothing to undo.");
+
+        var snapshot = _undoStack.Pop();
+
+        _scoreStates.Clear();
+        foreach (var kv in snapshot.Scores)
+            _scoreStates[kv.Key] = kv.Value;
+
+        _legStartingPlayerIdx = snapshot.LegStartingPlayerIdx;
+        _setStartingPlayerIdx = snapshot.SetStartingPlayerIdx;
+        _currentPlayerIdx = snapshot.CurrentPlayerIdx;
+        DartsThrownInTurn = snapshot.DartsThrown;
+        _turnSnapshot = snapshot.TurnSnapshot;
+        IsGameFinished = snapshot.IsGameFinished;
+        WinnerId = snapshot.WinnerId;
+
+        _history.RemoveAt(_history.Count - 1);
+    }
+
+    // Private methods
     private void EndTurn()
     {
         _currentPlayerIdx = (_currentPlayerIdx + 1) % _players.Count;
-        _dartsThrown = 0;
+        DartsThrownInTurn = 0;
         _turnSnapshot = null;
     }
 
@@ -136,7 +169,7 @@ public class Game
     {
         _legStartingPlayerIdx = (_legStartingPlayerIdx + 1) % _players.Count;
         _currentPlayerIdx = _legStartingPlayerIdx;
-        _dartsThrown = 0;
+        DartsThrownInTurn = 0;
         _turnSnapshot = null;
     }
 
@@ -145,7 +178,28 @@ public class Game
         _setStartingPlayerIdx = (_setStartingPlayerIdx + 1) % _players.Count;
         _legStartingPlayerIdx = _setStartingPlayerIdx;
         _currentPlayerIdx = _legStartingPlayerIdx;
-        _dartsThrown = 0;
+        DartsThrownInTurn = 0;
         _turnSnapshot = null;
     }
+
+    private GameSnapshot CreateSnapshot() => new(
+        new Dictionary<Guid, PlayerScore>(_scoreStates),
+        _legStartingPlayerIdx,
+        _setStartingPlayerIdx,
+        _currentPlayerIdx,
+        DartsThrownInTurn,
+        _turnSnapshot,
+        IsGameFinished,
+        WinnerId);
+
+    // Inner objects
+    private sealed record GameSnapshot(
+        Dictionary<Guid, PlayerScore> Scores,
+        int LegStartingPlayerIdx,
+        int SetStartingPlayerIdx,
+        int CurrentPlayerIdx,
+        int DartsThrown,
+        PlayerScore? TurnSnapshot,
+        bool IsGameFinished,
+        Guid? WinnerId);
 }
