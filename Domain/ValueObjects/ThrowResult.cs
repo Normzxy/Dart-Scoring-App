@@ -21,7 +21,7 @@ public enum ProgressInfo
 public sealed record ThrowEvaluationResult
 {
     public ThrowOutcome Outcome { get; private init; }
-    public ProgressInfo Progress { get; init; } = ProgressInfo.None;
+    public ProgressInfo Progress { get; private init; } = ProgressInfo.None;
     public PlayerScore? UpdatedScore { get; private init; }
     // Optional, because those are edited only in specific situations.
     public IReadOnlyDictionary<Guid, PlayerScore>? OtherUpdatedScores { get; private init; }

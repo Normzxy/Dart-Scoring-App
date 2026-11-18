@@ -17,8 +17,7 @@ public class ClassicCricketTests
         var settings = new ClassicCricketSettings(
             dartsPerTurn: dartsPerTurn,
             hitsToCloseSector: hitsToCloseSector,
-            countMultipliers: countMultipliers
-        );
+            countMultipliers: countMultipliers);
 
         var mode = new ClassicCricket(settings);
 
@@ -27,7 +26,7 @@ public class ClassicCricketTests
 
         for (var i = 1; i <= playerCount; i++)
         {
-            var player = new Player($"P_{i + 1}");
+            var player = new Player($"P_{i}");
             players.Add(player);
             allScores[player.Id] = mode.CreateInitialScore(player.Id);
         }
@@ -337,6 +336,6 @@ public class ClassicCricketTests
         Assert.Equal(3, p2Score.HitsOn18);
         Assert.Equal(3, p2Score.HitsOn17);
         Assert.Equal(3, p2Score.HitsOn16);
-        Assert.Equal(0, p1Score.HitsOn15);
+        Assert.Equal(0, p2Score.HitsOn15);
     }
 }

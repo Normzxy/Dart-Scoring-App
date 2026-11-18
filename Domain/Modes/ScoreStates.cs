@@ -35,24 +35,27 @@ public sealed record CricketScore : PlayerScore
 
 public static class PlayerScoreExtensions
 {
-    public static CricketScore AsCricketScore(this PlayerScore score, string context)
+    extension(PlayerScore score)
     {
-        return score as CricketScore 
-               ?? throw new InvalidOperationException(
-                   $"Invalid score type: {score.GetType().Name} in {context}.");
-    }
+        public CricketScore AsCricketScore(string context)
+        {
+            return score as CricketScore 
+                   ?? throw new InvalidOperationException(
+                       $"Invalid score type: {score.GetType().Name} in {context}.");
+        }
 
-    public static ClassicSetsScore AsClassicSetsScore(this PlayerScore score, string context)
-    {
-        return score as ClassicSetsScore
-               ?? throw new InvalidOperationException(
-                   $"Invalid score type: {score.GetType().Name} in {context}.");
-    }
+        public ClassicSetsScore AsClassicSetsScore(string context)
+        {
+            return score as ClassicSetsScore
+                   ?? throw new InvalidOperationException(
+                       $"Invalid score type: {score.GetType().Name} in {context}.");
+        }
 
-    public static ClassicLegsScore AsClassicLegsScore(this PlayerScore score, string context)
-    {
-        return score as ClassicLegsScore
-               ?? throw new InvalidOperationException(
-                   $"Invalid score type: {score.GetType().Name} in {context}.");
+        public ClassicLegsScore AsClassicLegsScore(string context)
+        {
+            return score as ClassicLegsScore
+                   ?? throw new InvalidOperationException(
+                       $"Invalid score type: {score.GetType().Name} in {context}.");
+        }
     }
 }
