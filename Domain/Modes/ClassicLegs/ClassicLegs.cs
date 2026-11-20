@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Interfaces;
 using Domain.ValueObjects;
 
@@ -21,13 +22,13 @@ public class ClassicLegs(ClassicLegsSettings settings) : IGameMode
     public void ValidatePlayers(IReadOnlyCollection<Player> players)
     {
         if (players.Count != 2)
-            throw new InvalidOperationException(
+            throw new InvalidGameSetupException(
                 "Classic Legs mode requires exactly two players.");
     }
 
     /// <summary>
     /// Takes snapshots of current player's score and opponent's score.
-    /// Eavluates and returns the outcome of every throw.
+    /// Evaluates and returns the outcome of every throw.
     /// </summary>
     public ThrowEvaluationResult EvaluateThrow(
         Guid playerId,
@@ -83,7 +84,7 @@ public class ClassicLegs(ClassicLegsSettings settings) : IGameMode
             return ThrowEvaluationResult.Continue(updatedScore);
 
         // If leg won, there's need to change opponent's state.
-        // It's a dictionary, because Game agregate requires a Dictionary in general.
+        // It's a dictionary, because Game aggregate requires a Dictionary in general.
         var opponentUpdatedScore = new Dictionary<Guid, PlayerScore>();
 
         var updatedOpponent = opponentScore with
@@ -124,7 +125,7 @@ public class ClassicLegs(ClassicLegsSettings settings) : IGameMode
     }
 
     /// <summary>
-    /// Game must be won by two legs of advantage until the limit of legs is reached (sudden dath).
+    /// Game must be won by two legs of advantage until the limit of legs is reached (sudden death).
     /// </summary>
     private bool IsGameWonAdvantage(int currentLegsWon, int opponentLegsWon)
     {

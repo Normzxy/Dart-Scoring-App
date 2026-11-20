@@ -1,6 +1,7 @@
 ﻿using Domain.Modes;
 using Domain.ValueObjects;
 using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Modes.ClassicCricket;
 
 namespace Domain.Tests;
@@ -38,7 +39,7 @@ public class ClassicCricketTests
 
     private static void AssertCannotThrow(Game game, Guid playerId)
     {
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidGameStateException>(
             () => game.RegisterThrow(playerId, new ThrowData(20, 1)));
     }
 

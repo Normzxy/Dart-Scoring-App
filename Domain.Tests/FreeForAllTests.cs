@@ -1,6 +1,7 @@
 ﻿using Domain.Modes;
 using Domain.ValueObjects;
 using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Modes.FreeForAll;
 
 namespace Domain.Tests;
@@ -41,7 +42,7 @@ public class FreeForAllTests
 
     private static void AssertCannotThrow(Game game, Guid playerId)
     {
-        Assert.Throws<InvalidOperationException>(() => 
+        Assert.Throws<InvalidGameStateException>(() => 
             game.RegisterThrow(playerId, new ThrowData(1, 1)));
     }
 
@@ -52,7 +53,7 @@ public class FreeForAllTests
         var mode = new FreeForAll(settings);
         var players = new List<Player> { new Player("P1") };
 
-        Assert.Throws<ArgumentException>(() => mode.ValidatePlayers(players));
+        Assert.Throws<InvalidGameSetupException>(() => mode.ValidatePlayers(players));
     }
 
     [Fact]
@@ -69,7 +70,7 @@ public class FreeForAllTests
             new Player("P5") 
         };
 
-        Assert.Throws<ArgumentException>(() => mode.ValidatePlayers(players));
+        Assert.Throws<InvalidGameSetupException>(() => mode.ValidatePlayers(players));
     }
 
     [Fact]

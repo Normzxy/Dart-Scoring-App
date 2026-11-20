@@ -14,15 +14,17 @@ public sealed record ThrowData
     {
         if (multiplier is < 1 or > 3)
         {
-            throw new InvalidHitException("Multiplier must be 1, 2 or 3.");
+            throw new InvalidThrowException("Multiplier must be 1, 2 or 3.");
         }
 
         switch (value)
         {
             case < 0 or > 20 when value != 25:
-                throw new InvalidHitException("Value must be 1..20 or 25 (bull).");
+                throw new InvalidThrowException("Value must be either from 0 to 20 or 25.");
             case 25 when multiplier is not (1 or 2):
-                throw new InvalidHitException("Invalid bull multiplier.");
+                throw new InvalidThrowException("Invalid bull multiplier.");
+            case 0 when multiplier is not 1:
+                throw new InvalidThrowException("A miss must have multiplier of 1.");
         }
         
         Value = value;

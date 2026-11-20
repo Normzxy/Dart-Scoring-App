@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Modes;
 using Domain.Modes.ClassicCricket;
 using Domain.Modes.ClassicSets;
@@ -6,7 +7,25 @@ using Domain.ValueObjects;
 
 namespace Domain.Tests;
 
-public class GameUndoTests
+public class ValueTest
+{
+    [Fact]
+    public void Miss_with_multiplier_one_is_valid()
+    {
+        var miss = new ThrowData(0, 1);
+        Assert.Equal(0, miss.Score);
+    }
+
+    [Theory]
+    [InlineData(0, 2)]   // value = 0, multiplier = 2
+    [InlineData(0, 3)]   // value = 0, multiplier = 3
+    public void Miss_with_multiplier_other_than_one_is_invalid(int value, int multiplier)
+    {
+        Assert.Throws<InvalidThrowException>(() => new ThrowData(value, multiplier));
+    }
+}
+
+public class UndoThrowTests
 {
     private static (Game game, Player p1, Player p2)
         SetupForSets(
@@ -63,7 +82,7 @@ public class GameUndoTests
         var (game, _, _) = SetupForSets();
 
         Assert.False(game.CanUndo);
-        Assert.Throws<InvalidOperationException>(() => game.UndoLastThrow());
+        Assert.Throws<InvalidGameStateException>(() => game.UndoLastThrow());
     }
 
     [Fact]

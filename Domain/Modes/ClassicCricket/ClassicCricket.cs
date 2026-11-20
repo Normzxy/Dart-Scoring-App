@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Interfaces;
-using Domain.Modes.CutThroatCricket;
 using Domain.ValueObjects;
 
 namespace Domain.Modes.ClassicCricket;
@@ -28,7 +28,7 @@ public class ClassicCricket(ClassicCricketSettings settings) : IGameMode
     public void ValidatePlayers(IReadOnlyCollection<Player> players)
     {
         if (players.Count != 2)
-            throw new InvalidOperationException(
+            throw new InvalidGameSetupException(
                 "Classic Cricket mode requires exactly two players.");
     }
 

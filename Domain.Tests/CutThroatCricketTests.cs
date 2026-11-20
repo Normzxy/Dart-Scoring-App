@@ -1,6 +1,7 @@
 ﻿using Domain.Modes;
 using Domain.ValueObjects;
 using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Modes.CutThroatCricket;
 
 namespace Domain.Tests;
@@ -39,7 +40,7 @@ public class CutThroatCricketTests
 
     private static void AssertCannotThrow(Game game, Guid playerId)
     {
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidGameStateException>(
             () => game.RegisterThrow(playerId, new ThrowData(20, 1)));
     }
 

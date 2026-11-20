@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Interfaces;
 using Domain.ValueObjects;
 
@@ -27,7 +28,7 @@ public class CutThroatCricket(CutThroatCricketSettings settings) : IGameMode
     public void ValidatePlayers(IReadOnlyCollection<Player> players)
     {
         if (players.Count is < 2 or > 4)
-            throw new ArgumentException(
+            throw new InvalidGameSetupException(
                 "Cut-Throat Cricket mode requires 2 - 4 players.");
     }
 
@@ -85,7 +86,7 @@ public class CutThroatCricket(CutThroatCricketSettings settings) : IGameMode
         if (!AreAllSectorsClosed(updatedScore))
             return ThrowEvaluationResult.Continue(updatedScore, otherUpdatedScores);
 
-        // Player closed all sectors - check if they win
+        // Player closed all sectors - check if they win.
         // Win if: all sectors closed AND penalty <= all opponents' penalties
         return IsOnLowestPenalty(updatedScore, otherUpdatedScores) 
             ? ThrowEvaluationResult.Win(updatedScore, otherUpdatedScores)

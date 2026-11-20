@@ -1,6 +1,7 @@
 ﻿using Domain.Modes;
 using Domain.ValueObjects;
 using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Modes.ClassicSets;
 
 namespace Domain.Tests;
@@ -45,7 +46,7 @@ public class ClassicSetsTests
 
     private static void AssertCannotThrow(Game game, Guid playerId)
     {
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidGameStateException>(
             () => game.RegisterThrow(playerId, new ThrowData(20, 1)));
     }
 
@@ -56,7 +57,7 @@ public class ClassicSetsTests
         var mode = new ClassicSets(settings);
         var players = new List<Player> { new Player("P1") };
 
-        Assert.Throws<InvalidOperationException>(() => mode.ValidatePlayers(players));
+        Assert.Throws<InvalidGameSetupException>(() => mode.ValidatePlayers(players));
     }
 
     [Fact]

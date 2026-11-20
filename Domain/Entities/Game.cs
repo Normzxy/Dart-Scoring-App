@@ -1,4 +1,5 @@
-﻿using Domain.Interfaces;
+﻿using Domain.Exceptions;
+using Domain.Interfaces;
 using Domain.Modes;
 using Domain.ValueObjects;
 
@@ -62,10 +63,10 @@ public class Game
     public ThrowEvaluationResult RegisterThrow(Guid playerId, ThrowData throwData)
     {
         if (IsGameFinished)
-            throw new InvalidOperationException("Game already finished.");
+            throw new InvalidGameStateException("Game already finished.");
 
         if (playerId != CurrentPlayerId)
-            throw new InvalidOperationException("Not this player's turn.");
+            throw new InvalidGameStateException("Not this player's turn.");
 
         ArgumentNullException.ThrowIfNull(throwData);
 
@@ -138,7 +139,7 @@ public class Game
     public void UndoLastThrow()
     {
         if (!CanUndo)
-            throw new InvalidOperationException("Nothing to undo.");
+            throw new InvalidGameStateException("Nothing to undo.");
 
         var snapshot = _undoStack.Pop();
 

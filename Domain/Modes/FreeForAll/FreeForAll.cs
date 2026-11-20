@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Exceptions;
 using Domain.Interfaces;
 using Domain.ValueObjects;
 
@@ -21,7 +22,7 @@ public class FreeForAll(FreeForAllSettings settings) : IGameMode
     public void ValidatePlayers(IReadOnlyCollection<Player> players)
     {
         if (players.Count is < 2 or > 4)
-            throw new ArgumentException(
+            throw new InvalidGameSetupException(
                 "Free For All mode requires 2 - 4 players.");
     }
 
