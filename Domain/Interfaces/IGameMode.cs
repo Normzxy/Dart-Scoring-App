@@ -6,12 +6,12 @@ namespace Domain.Interfaces;
 
 public interface IGameMode
 {
+    GameModeLabel Label { get; }
     int DartsPerTurn { get; }
-
     void ValidatePlayers(IReadOnlyCollection<Player> players);
 
     /// <summary>
-    /// Creates a specific initial score state according to the specific game mode.
+    /// Creates an initial score state according to the specific game mode.
     /// </summary>
     PlayerScore CreateInitialScore(Guid playerId);
 

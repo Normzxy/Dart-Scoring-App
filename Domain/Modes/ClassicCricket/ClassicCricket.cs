@@ -9,6 +9,9 @@ public class ClassicCricket(ClassicCricketSettings settings) : IGameMode
 {
     private readonly ClassicCricketSettings _settings
         = settings ?? throw new ArgumentNullException(nameof(settings));
+
+    public GameModeLabel Label => GameModeLabel.ClassicCricket;
+
     public int DartsPerTurn => _settings.DartsPerTurn;
 
     public PlayerScore CreateInitialScore(Guid playerId)

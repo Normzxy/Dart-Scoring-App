@@ -9,6 +9,8 @@ public class ClassicLegs(ClassicLegsSettings settings) : IGameMode
 {
     private readonly ClassicLegsSettings _settings
         = settings ?? throw new ArgumentNullException(nameof(settings));
+
+    public GameModeLabel Label => GameModeLabel.ClassicLegs;
     public int DartsPerTurn => _settings.DartsPerTurn;
 
     public PlayerScore CreateInitialScore(Guid playerId)

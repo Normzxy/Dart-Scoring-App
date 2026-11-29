@@ -1,5 +1,6 @@
-﻿namespace Domain.ValueObjects;
-using Exceptions;
+﻿using Domain.Exceptions;
+
+namespace Domain.ValueObjects;
 
 /// <summary>
 /// Raw numerical data of the single throw with certain restrictions.
@@ -14,17 +15,18 @@ public sealed record ThrowData
     {
         if (multiplier is < 1 or > 3)
         {
-            throw new InvalidThrowException("Multiplier must be 1, 2 or 3.");
+            throw new InvalidThrowExceptions(
+                "Multiplier must be 1, 2 or 3.");
         }
 
         switch (value)
         {
             case < 0 or > 20 when value != 25:
-                throw new InvalidThrowException("Value must be either from 0 to 20 or 25.");
+                throw new InvalidThrowExceptions(
+                    "Value must be either from 0 to 20 or 25.");
             case 25 when multiplier is not (1 or 2):
-                throw new InvalidThrowException("Invalid bull multiplier.");
-            case 0 when multiplier is not 1:
-                throw new InvalidThrowException("A miss must have multiplier of 1.");
+                throw new InvalidThrowExceptions(
+                    "Invalid bull multiplier.");
         }
         
         Value = value;

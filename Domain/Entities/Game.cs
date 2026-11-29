@@ -38,24 +38,27 @@ public class Game
     }
 
     public Guid Id { get; } = Guid.NewGuid(); // Game ID
-    
+    public GameModeLabel Label => _gameMode.Label;
+
     // Views of collections
     public IReadOnlyList<Player> Players => _players.AsReadOnly();
     public IReadOnlyDictionary<Guid, PlayerScore> ScoreStates => _scoreStates;
     public IReadOnlyList<Throw> History => _history.AsReadOnly();
 
     // Simple state values
-    public Guid? WinnerId { get; private set; }
-    public bool IsGameFinished { get; private set; }
     public int DartsThrownInTurn { get; private set; }
+    public bool IsGameFinished { get; private set; }
+    public Guid? WinnerId { get; private set; }
 
     // Derived from private
     public Guid CurrentPlayerId => _players[_currentPlayerIdx].Id;
     public bool CanUndo => _undoStack.Count > 0;
 
     // Public methods
-    public PlayerScore GetPlayerState(Guid playerId) =>
-        _scoreStates.TryGetValue(playerId, out var state) ? state : throw new KeyNotFoundException();
+    public PlayerScore GetPlayerScore(Guid playerId) =>
+        _scoreStates.TryGetValue(playerId, out var state)
+            ? state
+            : throw new KeyNotFoundException($"Player with the ID = {playerId} doesn't exist.");
 
     public IReadOnlyDictionary<Guid, PlayerScore> GetAllPlayerStates()
         => _scoreStates;

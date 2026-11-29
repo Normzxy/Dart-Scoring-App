@@ -1,4 +1,6 @@
-﻿namespace Domain.Modes.CutThroatCricket;
+﻿using Domain.Exceptions;
+
+namespace Domain.Modes.CutThroatCricket;
 
 public sealed class CutThroatCricketSettings
 {
@@ -13,12 +15,11 @@ public sealed class CutThroatCricketSettings
         bool countMultipliers = true)
     {
         if (dartsPerTurn is < 1 or > 3)
-            throw new ArgumentOutOfRangeException(nameof(dartsPerTurn));
+            throw new InvalidGameSetupException(
+                "In the selected mode, the number of darts per turn must be between 1 and 3.");
 
         if (hitsToCloseSector is < 1 or > 5)
-            throw new ArgumentOutOfRangeException(
-                nameof(hitsToCloseSector),
-                hitsToCloseSector,
+            throw new InvalidGameSetupException(
                 "Hits required to close a sector must be between 1 and 5.");
 
         DartsPerTurn = dartsPerTurn;

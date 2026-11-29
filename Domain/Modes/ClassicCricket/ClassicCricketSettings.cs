@@ -1,4 +1,6 @@
-﻿namespace Domain.Modes.ClassicCricket;
+﻿using Domain.Exceptions;
+
+namespace Domain.Modes.ClassicCricket;
 
 public sealed class ClassicCricketSettings
 {
@@ -13,12 +15,11 @@ public sealed class ClassicCricketSettings
         bool countMultipliers = true)
     {
         if (dartsPerTurn is not 3)
-            throw new ArgumentOutOfRangeException(nameof(dartsPerTurn));
+            throw new InvalidGameSetupException(
+                "In classic mode, the number of darts per turn must be equal to 3.");
 
         if (hitsToCloseSector is < 1 or > 5)
-            throw new ArgumentOutOfRangeException(
-                nameof(hitsToCloseSector),
-                hitsToCloseSector,
+            throw new InvalidGameSetupException(
                 "Hits required to close a sector must be between 1 and 5.");
 
         DartsPerTurn = dartsPerTurn;

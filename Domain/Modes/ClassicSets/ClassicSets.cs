@@ -9,6 +9,8 @@ public class ClassicSets(ClassicSetsSettings settings) : IGameMode
 {
     private readonly ClassicSetsSettings _settings
         = settings ?? throw new ArgumentNullException(nameof(settings));
+
+    public GameModeLabel Label => GameModeLabel.ClassicSets;
     public int DartsPerTurn => _settings.DartsPerTurn;
 
     public PlayerScore CreateInitialScore(Guid playerId)

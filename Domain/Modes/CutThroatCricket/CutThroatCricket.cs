@@ -9,6 +9,8 @@ public class CutThroatCricket(CutThroatCricketSettings settings) : IGameMode
 {
     private readonly CutThroatCricketSettings _settings
         = settings ?? throw new ArgumentNullException(nameof(settings));
+
+    public GameModeLabel Label => GameModeLabel.CutThroatCricket;
     public int DartsPerTurn => _settings.DartsPerTurn;
 
     public PlayerScore CreateInitialScore(Guid playerId)

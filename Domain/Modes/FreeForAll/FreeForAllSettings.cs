@@ -1,4 +1,6 @@
-﻿namespace Domain.Modes.FreeForAll;
+﻿using Domain.Exceptions;
+
+namespace Domain.Modes.FreeForAll;
 
 public class FreeForAllSettings
 {
@@ -16,18 +18,15 @@ public class FreeForAllSettings
         bool doubleOutEnabled = false)
     {
         if (dartsPerTurn is < 1 or > 3)
-            throw new ArgumentOutOfRangeException(nameof(dartsPerTurn));
+            throw new InvalidGameSetupException(
+                "In the selected mode, the number of darts per turn must be between 1 and 3.");
 
         if (!AllowedStartingScores.Contains(scorePerLeg))
-            throw new ArgumentOutOfRangeException(
-                nameof(scorePerLeg),
-                scorePerLeg,
+            throw new InvalidGameSetupException(
                 $"Score per leg must be one of: {string.Join(", ", AllowedStartingScores)}.");
 
         if (legsToWinMatch is < 1 or > 18)
-            throw new ArgumentOutOfRangeException(
-                nameof(legsToWinMatch),
-                legsToWinMatch,
+            throw new InvalidGameSetupException(
                 "Number of legs required to win a match must be between 1 and 18 (inclusive).");
 
         DartsPerTurn = dartsPerTurn;

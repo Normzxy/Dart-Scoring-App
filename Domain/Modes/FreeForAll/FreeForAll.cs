@@ -9,6 +9,8 @@ public class FreeForAll(FreeForAllSettings settings) : IGameMode
 {
     private readonly FreeForAllSettings _settings
         = settings ?? throw new ArgumentNullException(nameof(settings));
+
+    public GameModeLabel Label => GameModeLabel.FreeForAll;
     public int DartsPerTurn => _settings.DartsPerTurn;
 
     public PlayerScore CreateInitialScore(Guid playerId)
